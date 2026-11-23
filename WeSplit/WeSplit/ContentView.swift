@@ -7,6 +7,20 @@
 
 import SwiftUI
 
+struct ProminentTitle: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .font(.largeTitle)
+            .foregroundStyle(.blue)
+    }
+}
+
+extension View {
+    func prominentTytleStyle() -> some View {
+        self.modifier(ProminentTitle())
+    }
+}
+
 struct ContentView: View {
     @State private var checkAmount: Double = 0.0
     @State private var numberOfPeople: Int = 2
@@ -69,6 +83,7 @@ struct ContentView: View {
                 }
             }
             .navigationTitle("WeSplit")
+            .prominentTytleStyle()
             .toolbar {
                 if amountIsFocused {
                     Button("Done") {
